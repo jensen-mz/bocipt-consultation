@@ -1,0 +1,225 @@
+{
+  "title": "Vendor RAG sample: follow-up on who BOCI-Prudential is",
+  "sampleDate": "2026-12-09",
+  "timeZone": "Asia/Shanghai",
+  "model": "Qwen3.8-Flash-Next-w4a8",
+  "pipeline": [
+    {
+      "step": 1,
+      "name": "Member",
+      "takenByThisSample": true,
+      "detail": "Current message is「多說點」. History carries the previous question and the previous public answer."
+    },
+    {
+      "step": 2,
+      "name": "Parser model",
+      "takenByThisSample": true,
+      "detail": "Stage-1 request asks for scope, query, keywords, entities, and whether to clarify. The parser's JSON output was not in the paste."
+    },
+    {
+      "step": 3,
+      "name": "Java gate",
+      "takenByThisSample": true,
+      "detail": "Designed exits are clarify, complaint, and out of scope. This sample continued, because an answer came back."
+    },
+    {
+      "step": 4,
+      "name": "Answer model",
+      "takenByThisSample": true,
+      "action": "KNOWLEDGE_ANSWER",
+      "businessId": null,
+      "citedChunkIds": [
+        "chk_982019be89f849dda6251d94",
+        "chk_b0dfb81719634295b09affd8"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Shown and stored",
+      "takenByThisSample": true,
+      "detail": "The answer text is what the member sees. The parser contract stores it as the next turn's publicKnowledgeAnswer."
+    }
+  ],
+  "designedExitsNotTaken": [
+    {
+      "name": "Clarify",
+      "when": "scope is CLARIFY, or needsClarification is true",
+      "effect": "Java shows one question and does not retrieve."
+    },
+    {
+      "name": "Complaint",
+      "when": "scope is COMPLAINT",
+      "effect": "Regular answer stops."
+    },
+    {
+      "name": "Out of scope",
+      "when": "scope is OUT_OF_SCOPE",
+      "effect": "Refuse personal advice, a transaction, or another person's account."
+    }
+  ],
+  "stage1ParserRequest": {
+    "settings": {
+      "provider": "openai",
+      "model": "Qwen3.8-Flash-Next-w4a8",
+      "reasoning-effort": "low",
+      "temperature": 1.0,
+      "max-tokens": 1800
+    },
+    "input": {
+      "currentMessage": "多說點",
+      "history": [
+        {
+          "question": "中银集团保诚保险信托是什麼",
+          "publicKnowledgeAnswer": "中銀集團保誠強積金信託公司（BOCI-Prudential）是由中國銀行信託有限公司（中銀國際全資擁有）與英國保誠（Prudential）合資成立的企業。主要業務為處理強制性公積金（MPF）計劃及退休計劃，亦提供單位信託及託管服務。"
+        }
+      ],
+      "knownArguments": {},
+      "previousBusinessId": null,
+      "businessCatalog": [],
+      "currentDate": "2026-12-09",
+      "timeZone": "Asia/Shanghai"
+    }
+  },
+  "stage2AnswerCompletion": {
+    "id": "chatcmpl-3a052b42-4406-462b-8fb7-016311cc1b34",
+    "model": "Qwen3.8-Flash-Next-w4a8",
+    "finishReason": "STOP",
+    "refusal": "",
+    "contentFilters": [],
+    "wrapper": {
+      "resultsMetadataEmpty": true,
+      "topLevelMetadataEmpty": false,
+      "note": "The inner results[0].metadata.empty flag is true even though answer text is present."
+    },
+    "usage": {
+      "promptTokens": 3898,
+      "completionTokens": 227,
+      "totalTokens": 4125,
+      "cacheReadInputTokens": 0,
+      "createdCacheTokens": 3584
+    },
+    "output": {
+      "action": "KNOWLEDGE_ANSWER",
+      "answer": "中銀集團保誠強積金信託有限公司（BOCI-Prudential）是強制性公積金（MPF）行業的主要服務提供商，專注於強積金及退休計劃業務，並擴展至單位信託受託及託管服務。該公司是由中國銀行集團信託有限公司（BOC Group Trustee Company Limited）與保誠集團控股有限公司（Prudential Corporation Holdings Limited）合资成立。其中，中國銀行集團信託由中國銀行（香港）有限公司（BOCH）及中銀國際控股有限公司（BOCI）擁有，二者均為中國銀行有限公司（Bank of China）的子公司；保誠則為英國國際保險及資產管理巨頭。",
+      "citedChunkIds": [
+        "chk_982019be89f849dda6251d94",
+        "chk_b0dfb81719634295b09affd8"
+      ],
+      "businessId": null,
+      "arguments": {},
+      "missingFields": []
+    }
+  },
+  "nameCheck": {
+    "officialChinesePage": "https://www.bocpt.com/homepage/about-us/company-background/",
+    "officialEnglishPage": "https://www.bocpt.com/homepage/en/about-us/company-background/",
+    "rows": [
+      {
+        "item": "Trustee legal name",
+        "officialChinese": "中銀國際英國保誠信託有限公司",
+        "officialEnglish": "BOCI-Prudential Trustee Limited",
+        "thisAnswer": "中銀集團保誠強積金信託有限公司",
+        "previousAnswer": "中銀集團保誠強積金信託公司",
+        "result": "mismatch"
+      },
+      {
+        "item": "Parent company",
+        "officialChinese": "中銀集團信託人有限公司",
+        "officialEnglish": "BOC Group Trustee Company Limited",
+        "thisAnswer": "中國銀行集團信託有限公司",
+        "previousAnswer": "中國銀行信託有限公司（中銀國際全資擁有）",
+        "result": "mismatch"
+      },
+      {
+        "item": "Prudential shareholder",
+        "officialChinese": "保誠集團股份有限公司",
+        "officialEnglish": "Prudential Corporation Holdings Limited",
+        "thisAnswer": "保誠集團控股有限公司",
+        "previousAnswer": "英國保誠（Prudential）",
+        "result": "matches the English page name, not the Chinese page name"
+      },
+      {
+        "item": "Bank of China (Hong Kong)",
+        "officialChinese": "中國銀行(香港)有限公司（「中銀香港」）",
+        "officialEnglish": "Bank of China (Hong Kong) Limited (BOC(HK))",
+        "thisAnswer": "中國銀行（香港）有限公司（BOCH）",
+        "previousAnswer": "",
+        "result": "abbreviation BOCH is wrong"
+      },
+      {
+        "item": "Bank of China",
+        "officialChinese": "中國銀行股份有限公司",
+        "officialEnglish": "Bank of China Limited",
+        "thisAnswer": "中國銀行有限公司",
+        "previousAnswer": "",
+        "result": "missing 股份"
+      },
+      {
+        "item": "How major",
+        "officialChinese": "市場上主要強積金服務提供者之一",
+        "officialEnglish": "one of the major service providers",
+        "thisAnswer": "是強制性公積金（MPF）行業的主要服務提供商",
+        "previousAnswer": "",
+        "result": "dropped 之一"
+      },
+      {
+        "item": "Closing claim",
+        "officialChinese": "結合中銀香港、中銀國際及保誠的雄厚實力，中銀保誠定能為您帶來倍加安心的強積金服務。",
+        "officialEnglish": "With solid reputation of BOC(HK), BOCI and Prudential, we are able to provide our MPF customers with unprecedented peace of mind.",
+        "thisAnswer": "保誠則為英國國際保險及資產管理巨頭。",
+        "previousAnswer": "",
+        "result": "added 巨頭; not on the official page"
+      },
+      {
+        "item": "Script",
+        "officialChinese": "合資",
+        "officialEnglish": "joint venture",
+        "thisAnswer": "合资",
+        "previousAnswer": "合資",
+        "result": "simplified character inside a Traditional answer"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "wrong-legal-name",
+      "severity": "high",
+      "detail": "The answer uses a company name that is not the trustee's registered Chinese name. That sentence is what gets stored for the next turn."
+    },
+    {
+      "id": "translated-english-page",
+      "severity": "high",
+      "detail": "Shareholder wording follows the English About page, then translates the English legal names. It does not use the names on the Chinese About page."
+    },
+    {
+      "id": "contradicts-previous-turn",
+      "severity": "high",
+      "detail": "The stored previous answer says the parent is 中國銀行信託有限公司, wholly owned by 中銀國際. This answer gives a different parent and different owners."
+    },
+    {
+      "id": "same-facet",
+      "severity": "medium",
+      "detail": "「多說點」 returned a richer version of the same company-background paragraph, not a new facet such as schemes, contact, or who handles a transaction."
+    },
+    {
+      "id": "business-id-null",
+      "severity": "medium",
+      "detail": "businessCatalog in the parser request is empty, and the answer returns businessId null. Catalog routing did not run."
+    },
+    {
+      "id": "inner-empty-flag",
+      "severity": "medium",
+      "detail": "results[0].metadata.empty is true while the answer text is present. Top-level metadata.empty is false."
+    },
+    {
+      "id": "large-prompt",
+      "severity": "low",
+      "detail": "The answer call sent 3898 prompt tokens for 227 completion tokens. 3584 tokens were written to a new cache and 0 were read from cache."
+    },
+    {
+      "id": "no-second-safety-check",
+      "severity": "medium",
+      "detail": "refusal is empty and the only action in this payload is KNOWLEDGE_ANSWER. Advice and complaint stops exist in the parser rules, and this answer payload does not repeat them."
+    }
+  ]
+}
